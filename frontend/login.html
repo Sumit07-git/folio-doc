@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log in | Folio</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Newsreader:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <main class="auth">
+        <aside class="auth-side">
+            <a class="logo" href="/" style="color: #fff">
+                Fol<b>io</b>
+            </a>
+
+            <h2>Your documents, answered.</h2>
+
+            <ul>
+                <li>Runs locally with Ollama</li>
+                <li>Page-numbered citations</li>
+                <li>Scanned PDFs read with OCR</li>
+            </ul>
+        </aside>
+
+        <div class="auth-pane">
+            <div class="auth-card">
+                <a class="logo mlogo" href="/">
+                    Fol<b>io</b>
+                </a>
+
+                <h1 id="title">Welcome back</h1>
+
+                <div class="tabs">
+                    <button id="t-login" class="on" type="button">
+                        Log in
+                    </button>
+
+                    <button id="t-signup" type="button">
+                        Sign up
+                    </button>
+                </div>
+
+                <form id="form">
+                    <label id="name-wrap" hidden>
+                        Name
+                        <input
+                            type="text"
+                            id="name"
+                            autocomplete="name"
+                        >
+                    </label>
+
+                    <label>
+                        Email
+                        <input
+                            type="email"
+                            id="email"
+                            required
+                            autocomplete="email"
+                        >
+                    </label>
+
+                    <label>
+                        Password
+                        <input
+                            type="password"
+                            id="password"
+                            required
+                            minlength="6"
+                            autocomplete="current-password"
+                        >
+                    </label>
+
+                    <p class="err" id="err" role="alert"></p>
+
+                    <button
+                        class="btn primary"
+                        style="width: 100%"
+                        id="go"
+                    >
+                        Log in
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

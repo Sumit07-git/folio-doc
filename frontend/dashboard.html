@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Documents | Folio</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Newsreader:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="shell">
+        <aside class="side">
+            <a class="logo" href="/" style="margin-bottom: 1rem">
+                Fol<b>io</b>
+            </a>
+
+            <a class="item on" href="/dashboard.html">
+                Documents
+            </a>
+
+            <div class="grow"></div>
+
+            <small id="who" style="color: var(--muted); padding: 0 0.75rem"></small>
+
+            <a class="item" href="#" id="logout">
+                Log out
+            </a>
+        </aside>
+
+        <main class="main">
+            <h1 id="hello">Your documents</h1>
+
+            <p class="sub">
+                Upload a file, then open it to ask questions.
+            </p>
+
+            <div class="kpis" id="kpis"></div>
+
+            <div class="drop" id="drop" tabindex="0" role="button">
+                <span class="up">&#8679;</span>
+
+                <strong>
+                    Drop a file here or click to browse
+                </strong>
+
+                <span>
+                    PDF (scanned too), DOCX, TXT, MD, PNG or JPG
+                </span>
+
+                <input
+                    type="file"
+                    id="file"
+                    accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg"
+                    hidden
+                >
+            </div>
+
+            <p
+                class="err"
+                id="err"
+                role="alert"
+                style="margin-top: 0.75rem"
+            ></p>
+
+            <div class="list" id="list"></div>
+        </main>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

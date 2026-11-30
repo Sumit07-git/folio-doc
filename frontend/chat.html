@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chat | Folio</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Newsreader:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+
+<body>
+    <div class="chat">
+        <header class="bar">
+            <a class="btn" href="/dashboard.html">Back</a>
+
+            <h2 id="title">Loading…</h2>
+
+            <button class="btn" id="clear" type="button">
+                Clear chat
+            </button>
+        </header>
+
+        <div class="msgs" id="msgs">
+            <div class="msgs-in" id="log">
+                <div class="suggest" id="suggest">
+                    <button>Summarize this document</button>
+                    <button>What are the key points?</button>
+                    <button>List any dates or deadlines</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="composer">
+            <form id="form">
+                <input
+                    id="q"
+                    placeholder="Ask a question about this document"
+                    autocomplete="off"
+                    required
+                >
+
+                <button class="btn primary" id="send">
+                    Send
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Folio: private AI for your documents</title>
+
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Manrope:wght@400;600;700&family=Newsreader:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/css/landing.css">
+</head>
+
+<body>
+    <header class="nav" id="nav">
+        <div class="w">
+            <a class="logo" href="/">
+                Fol<b>io</b>
+            </a>
+
+            <nav class="links">
+                <a href="#how">How it works</a>
+                <a href="#product">Product</a>
+                <a href="#numbers">Numbers</a>
+                <a href="#capabilities">Capabilities</a>
+            </nav>
+
+            <div class="acts">
+                <a class="btn" href="/login.html">Log in</a>
+                <a class="btn p" href="/login.html#signup">Get started</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+
+        <div class="w hero-c">
+            <a class="pill" href="#how">
+                <b>Local</b>
+                Runs entirely on Ollama, no cloud
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <h1>
+                <em>Folio</em> is the private way to talk to your documents.
+            </h1>
+
+            <p class="sub">
+                Upload a PDF, a Word file or a scan, then ask in plain language.
+                Every answer comes from your document and shows the page it used.
+            </p>
+
+            <div class="cta">
+                <a class="btn p" href="/login.html#signup">Start for free</a>
+                <a class="btn" href="#how">See how it works</a>
+            </div>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+            <div class="rig">
+                <div class="app">
+                    <div class="abar">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <span class="mono">service-agreement.pdf</span>
+                    </div>
+
+                    <div class="abody">
+                        <div class="sheet">
+                            <i class="ln" style="width: 92%"></i>
+                            <i class="ln" style="width: 78%"></i>
+
+                            <span class="hl">
+                                Either party may terminate this agreement upon sixty (60) days written notice.
+                            </span>
+
+                            <i class="ln" style="width: 88%"></i>
+                            <i class="ln" style="width: 64%"></i>
+                            <i class="ln" style="width: 81%"></i>
+                        </div>
+
+                        <div class="cp">
+                            <div class="u">
+                                What is the notice period to end this contract?
+                            </div>
+
+                            <div class="b">
+                                <span id="typed" class="cur"></span>
+                            </div>
+
+                            <div class="cite" id="cite">
+                                Page 4: "&hellip;terminated by either party upon sixty (60) days written notice&hellip;"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="desk">
+                <p class="models mono">
+                    <span>llama3.2</span>
+                    <span>nomic-embed-text</span>
+                    <span>Tesseract OCR</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="strip">
+        <div class="w">
+            <div>
+                <span class="mono">Local AI</span>
+                <b>Runs on Ollama</b>
+            </div>
+
+            <div>
+                <span class="mono">Privacy</span>
+                <b>Files stay with you</b>
+            </div>
+
+            <div>
+                <span class="mono">OCR</span>
+                <b>Reads scanned pages</b>
+            </div>
+
+            <div>
+                <span class="mono">Citations</span>
+                <b>Every answer, sourced</b>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech" id="how">
+        <div class="w">
+            <span class="mono">How a document becomes an answer</span>
+
+            <svg
+                class="orbit"
+                viewBox="0 0 900 420"
+                role="img"
+                aria-label="Pipeline: document, chunks, embeddings, index, retrieval, answer"
+                style="margin-top: 2rem"
+            >
+                <ellipse
+                    cx="450"
+                    cy="210"
+                    rx="400"
+                    ry="170"
+                    fill="none"
+                    stroke="rgba(255,255,255,.18)"
+                />
+
+                <ellipse
+                    cx="450"
+                    cy="210"
+                    rx="290"
+                    ry="115"
+                    fill="none"
+                    stroke="rgba(255,255,255,.1)"
+                    stroke-dasharray="3 7"
+                />
+
+                <path
+                    id="o"
+                    d="M50,210 A400,170 0 1 1 850,210 A400,170 0 1 1 50,210"
+                    fill="none"
+                />
+
+                <circle r="5" fill="#2dd4bf">
+                    <animateMotion dur="14s" repeatCount="indefinite">
+                        <mpath href="#o"/>
+                    </animateMotion>
+                </circle>
+
+                <g class="n">
+                    <circle class="n" cx="50" cy="210" r="7"/>
+                    <circle class="n" cx="250" cy="63" r="7"/>
+                    <circle class="n" cx="650" cy="63" r="7"/>
+                    <circle class="n" cx="850" cy="210" r="7"/>
+                    <circle class="n" cx="650" cy="357" r="7"/>
+                    <circle class="n" cx="250" cy="357" r="7"/>
+                </g>
+
+                <text x="50" y="190">Document</text>
+                <text x="250" y="43">Chunks</text>
+                <text x="650" y="43">Embeddings</text>
+                <text x="850" y="190">Chroma index</text>
+                <text x="650" y="387">Retrieval</text>
+                <text x="250" y="387">Answer</text>
+
+                <rect
+                    x="360"
+                    y="180"
+                    width="180"
+                    height="60"
+                    rx="10"
+                    fill="#0d1015"
+                    stroke="rgba(255,255,255,.2)"
+                />
+
+                <text
+                    x="450"
+                    y="206"
+                    style="fill: #8a94a3; font-size: 10px"
+                >
+                    YOUR MACHINE
+                </text>
+
+                <text
+                    x="450"
+                    y="226"
+                    style="font-size: 15px"
+                >
+                    Folio engine
+                </text>
+            </svg>
+
+            <p class="state" id="state">
+                Most document tools upload your files to someone else's server.
+                Folio runs the whole pipeline on your computer, from reading
+                the page to writing the answer.
+            </p>
+        </div>
+    </section>
+
+    <div class="fade"></div>
+
+    <section class="light show" id="product">
+        <div class="w">
+            <span class="mono">Document Q&amp;A</span>
+
+            <h2>
+                Ask a question. Get the answer and the page it came from.
+            </h2>
+
+            <p class="l">
+                Folio finds the most relevant passages in your document,
+                gives them to a local language model, and streams back
+                an answer with its sources.
+            </p>
+
+            <div class="ui rv">
+                <div class="sb">
+                    <span class="mono">Library</span>
+                    <span class="on">service-agreement.pdf</span>
+                    <span>lecture-notes.docx</span>
+                    <span>scanned-invoice.pdf</span>
+                </div>
+
+                <div class="ct">
+                    <div class="u">
+                        Who pays for early termination?
+                    </div>
+
+                    <div class="b">
+                        The client pays a fee equal to one month of service
+                        if they end the agreement within the first year.
+                    </div>
+
+                    <div class="u">
+                        And after the first year?
+                    </div>
+
+                    <div class="b">
+                        No termination fee applies after the first year.
+                    </div>
+                </div>
+
+                <div class="pg">
+                    <span class="mono">Source, page 4</span>
+
+                    <p>
+                        &hellip;shall pay a fee equal to
+                        <span class="hl">one month of service</span>
+                        where termination occurs within twelve months&hellip;
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="light metrics" id="numbers">
+        <div class="w">
+            <div>
+                <span class="mono">By the numbers</span>
+
+                <h2 style="margin-top: 1rem">
+                    Built to be checked, not trusted blindly
+                </h2>
+            </div>
+
+            <div class="mg">
+                <div class="m rv">
+                    <b>6</b>
+                    <span>File types supported, including images</span>
+                </div>
+
+                <div class="m rv">
+                    <b>0</b>
+                    <span>Files sent to a cloud service</span>
+                </div>
+
+                <div class="m rv">
+                    <b>4</b>
+                    <span>Source passages retrieved per question</span>
+                </div>
+
+                <div class="m rv">
+                    <b>2</b>
+                    <span>Local models, one to read and one to answer</span>
+                </div>
+
+                <div class="m rv">
+                    <b>1,000</b>
+                    <span>Characters in each indexed passage</span>
+                </div>
+
+                <div class="m rv">
+                    <b>200</b>
+                    <span>Characters of overlap between passages</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="light arch">
+        <div class="w">
+            <div class="hd">
+                <h2>
+                    We build document intelligence you can trace,
+                    one passage at a time.
+                </h2>
+
+                <a class="btn d" href="/login.html#signup">
+                    Try it on your files
+                </a>
+            </div>
+
+            <div class="ar">
+                <div class="lb l">
+                    <div>
+                        <span class="mono">01</span>
+                        <b>Upload and OCR</b>
+                        <span>Files are read, scans are recognized</span>
+                    </div>
+
+                    <div>
+                        <span class="mono">03</span>
+                        <b>Embeddings</b>
+                        <span>Each passage becomes a vector</span>
+                    </div>
+
+                    <div>
+                        <span class="mono">05</span>
+                        <b>Answer</b>
+                        <span>A local model writes the reply</span>
+                    </div>
+                </div>
+
+                <svg
+                    class="iso"
+                    viewBox="0 0 360 320"
+                    role="img"
+                    aria-label="Five stacked layers of the Folio architecture"
+                >
+                    <defs>
+                        <g id="L">
+                            <path
+                                class="sl"
+                                d="M30,55 L180,110 L180,124 L30,69Z"
+                            />
+
+                            <path
+                                class="sr"
+                                d="M330,55 L180,110 L180,124 L330,69Z"
+                            />
+
+                            <path
+                                class="t"
+                                d="M180,0 L330,55 L180,110 L30,55Z"
+                            />
+                        </g>
+                    </defs>
+
+                    <use href="#L" y="186"/>
+                    <use href="#L" y="142" style="--lf: #efe9da"/>
+                    <use href="#L" y="98"/>
+                    <use href="#L" y="54" style="--lf: #7fe3d6"/>
+                    <use href="#L" y="10" style="--lf: #ffd08a"/>
+                </svg>
+
+                <div class="lb r">
+                    <div>
+                        <span class="mono">02</span>
+                        <b>Chunking</b>
+                        <span>Text is split into overlapping passages</span>
+                    </div>
+
+                    <div>
+                        <span class="mono">04</span>
+                        <b>Retrieval</b>
+                        <span>The closest passages are found for your question</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="light cap" id="capabilities">
+        <div class="w">
+            <div class="row">
+                <div class="rv">
+                    <span class="mono">Upload</span>
+
+                    <h3>Drop in what you already have</h3>
+
+                    <p>
+                        PDF, DOCX, TXT, Markdown, PNG or JPG.
+                        Folio indexes it in the background and tells you
+                        when it is ready to ask.
+                    </p>
+                </div>
+
+                <div class="drop rv">
+                    <span class="chip">PDF</span>
+                    <span class="chip">DOCX</span>
+                    <span class="chip">TXT</span>
+                    <span class="chip">MD</span>
+                    <span class="chip">PNG</span>
+                    <span class="chip">JPG</span>
+                </div>
+            </div>
+
+            <div class="row rev">
+                <div class="chat rv">
+                    <div class="u">
+                        Summarize the key points
+                    </div>
+
+                    <div class="b">
+                        The paper tests three methods and finds the second
+                        is fastest, with a small drop in accuracy.
+                    </div>
+
+                    <div class="u">
+                        What was the sample size?
+                    </div>
+                </div>
+
+                <div class="rv">
+                    <span class="mono">Conversational search</span>
+
+                    <h3>Ask in your own words</h3>
+
+                    <p>
+                        Answers stream in as they are written, and every
+                        conversation is saved with its document so you
+                        can pick it up later.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cband">
+            <div class="w">
+                <div class="page rv">
+                    The supplier shall deliver the goods within thirty days
+                    of the order.
+                    <span class="hl">
+                        Late delivery incurs a penalty of two percent per week
+                    </span>,
+                    capped at ten percent of the order value.
+                    Either party may end the agreement with written notice
+                    as set out in clause nine.
+                </div>
+
+                <div class="rv">
+                    <span class="mono">Source citations</span>
+
+                    <h3>Every answer shows its evidence</h3>
+
+                    <p>
+                        Open the sources under any reply to see the exact
+                        passages and page numbers, so you can check
+                        the answer yourself.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="w">
+            <div class="row">
+                <div class="rv">
+                    <span class="mono">OCR</span>
+
+                    <h3>Scanned pages are not a dead end</h3>
+
+                    <p>
+                        When a PDF page has no readable text, Folio renders
+                        it, runs OCR and keeps the original page number
+                        for citations.
+                    </p>
+                </div>
+
+                <div class="ocr rv">
+                    <div class="scan"></div>
+
+                    <span class="mono">OCR</span>
+
+                    <div class="txt">
+                        Invoice no. 2041<br>
+                        Due date: 30 June<br>
+                        Total: 1,250.00<br>
+                        Payment: bank transfer
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final">
+        <div class="w">
+            <h2>Bring your documents into the conversation</h2>
+
+            <p>
+                Create an account, upload a file and ask your first
+                question in about a minute.
+            </p>
+
+            <a class="btn p" href="/login.html#signup">
+                Get started
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="w">
+            <div class="fg">
+                <div>
+                    <a class="logo" href="/">
+                        Fol<b>io</b>
+                    </a>
+
+                    <p>
+                        Private document Q&amp;A, running on your own machine.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Product</h4>
+                    <a href="#how">How it works</a>
+                    <a href="#product">Q&amp;A preview</a>
+                    <a href="#numbers">Numbers</a>
+                    <a href="#capabilities">Capabilities</a>
+                </div>
+
+                <div>
+                    <h4>Account</h4>
+                    <a href="/login.html">Log in</a>
+                    <a href="/login.html#signup">Sign up</a>
+                    <a href="/dashboard.html">Dashboard</a>
+                </div>
+
+                <div>
+                    <h4>Built with</h4>
+
+                    <ul>
+                        <li>FastAPI</li>
+                        <li>LangChain</li>
+                        <li>Ollama</li>
+                        <li>Chroma</li>
+                        <li>Tesseract</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fb">
+                <span>&copy; 2026 Folio</span>
+                <span>Your documents stay yours</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/landing.js"></script>
+</body>
+</html>
